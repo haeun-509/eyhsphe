@@ -1,0 +1,1101 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>크리에이티브 스크랩북 | 프로젝트 쇼케이스</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts: Pretendard for body, Gaegu for handwritten headings -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Gaegu:wght@400;700&family=Pretendard:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    
+    <style>
+        body {
+            font-family: 'Pretendard', sans-serif;
+            scroll-behavior: smooth;
+            background-color: #f7f4eb;
+            color: #3e3830;
+        }
+
+        .font-handwritten {
+            font-family: 'Gaegu', cursive;
+        }
+        
+        /* 모눈종이 격자 무늬 배경 */
+        .paper-grid {
+            background-color: #fcfbf7;
+            background-image: 
+                linear-gradient(#e1dbcd 1px, transparent 1px),
+                linear-gradient(90deg, #e1dbcd 1px, transparent 1px);
+            background-size: 24px 24px;
+        }
+        
+        /* 찢어진 종이 테두리 텍스처 느낌 (그림자 효과와 미세한 왜곡) */
+        .paper-card {
+            background: #ffffff;
+            border: 1px solid #e6dfd3;
+            box-shadow: 2px 4px 12px rgba(93, 84, 72, 0.08), -1px 2px 4px rgba(93, 84, 72, 0.03);
+            position: relative;
+        }
+
+        /* 찢어진 마스킹 테이프 효과 */
+        .masking-tape {
+            position: absolute;
+            background: rgba(234, 219, 168, 0.65);
+            backdrop-filter: blur(0.5px);
+            height: 24px;
+            width: 90px;
+            top: -12px;
+            left: 50%;
+            transform: translateX(-50%) rotate(-2deg);
+            border-left: 3px dashed rgba(255,255,255,0.4);
+            border-right: 3px dashed rgba(255,255,255,0.4);
+            box-shadow: 0 2px 4px rgba(0,0,0,0.03);
+            z-index: 10;
+        }
+
+        .masking-tape-angle {
+            position: absolute;
+            background: rgba(186, 215, 203, 0.7);
+            height: 20px;
+            width: 70px;
+            top: -10px;
+            right: 15px;
+            transform: rotate(25deg);
+            border-left: 2px dashed rgba(255,255,255,0.3);
+            border-right: 2px dashed rgba(255,255,255,0.3);
+            z-index: 10;
+        }
+
+        /* 메탈 종이클립 데코레이터 */
+        .paper-clip {
+            position: absolute;
+            top: -16px;
+            left: 20px;
+            width: 20px;
+            height: 45px;
+            border: 2px solid #94a3b8;
+            border-radius: 10px;
+            background: transparent;
+            box-shadow: 1px 2px 3px rgba(0,0,0,0.1);
+            z-index: 20;
+            transform: rotate(-10deg);
+        }
+        .paper-clip::after {
+            content: '';
+            position: absolute;
+            top: 6px;
+            left: 3px;
+            width: 10px;
+            height: 25px;
+            border: 2px solid #94a3b8;
+            border-top: none;
+            border-radius: 0 0 6px 6px;
+        }
+
+        /* 폴라로이드 스타일 카드 및 슬라이드 스케일 조정 */
+        .polaroid {
+            background: #ffffff;
+            padding: 12px 12px 24px 12px;
+            border: 1px solid #eadecc;
+            box-shadow: 3px 6px 15px rgba(93, 84, 72, 0.1);
+            transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.15);
+        }
+
+        .polaroid:hover {
+            transform: scale(1.02) rotate(1deg) !important;
+            box-shadow: 5px 12px 20px rgba(93, 84, 72, 0.15);
+        }
+
+        /* 손글씨 잉크 느낌의 하이라이트 */
+        .ink-highlight {
+            position: relative;
+            z-index: 1;
+        }
+        .ink-highlight::after {
+            content: "";
+            position: absolute;
+            bottom: 2px;
+            left: 0;
+            width: 100%;
+            height: 8px;
+            background-color: rgba(229, 150, 150, 0.3);
+            z-index: -1;
+            border-radius: 4px;
+        }
+
+        /* 스프링 바인더 구멍 데코레이션 */
+        .binder-hole {
+            width: 14px;
+            height: 14px;
+            background-color: #eedec5;
+            border-radius: 50%;
+            box-shadow: inset 1px 1px 3px rgba(0,0,0,0.15);
+            position: relative;
+        }
+        .binder-hole::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: -15px;
+            width: 25px;
+            height: 4px;
+            background: linear-gradient(to right, #94a3b8, #cbd5e1);
+            border-radius: 2px;
+            transform: translateY(-50%);
+        }
+
+        /* 코르크 방명록 보드 질감 */
+        .cork-board {
+            background-color: #d7bc95;
+            background-image: radial-gradient(rgba(0,0,0,0.15) 15%, transparent 16%),
+                              radial-gradient(rgba(0,0,0,0.15) 15%, transparent 16%);
+            background-size: 8px 8px;
+            background-position: 0 0, 4px 4px;
+            border: 12px solid #84623f;
+            box-shadow: inset 0 4px 20px rgba(0,0,0,0.2), 0 10px 25px rgba(0,0,0,0.15);
+        }
+
+        /* 실링 왁스 디자인 */
+        .wax-seal {
+            width: 44px;
+            height: 44px;
+            background: #b25b52;
+            border-radius: 50%;
+            position: relative;
+            box-shadow: 2px 3px 6px rgba(0,0,0,0.25), inset 2px 2px 4px rgba(255,255,255,0.2);
+            border: 2px solid #a0473e;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .wax-seal::before {
+            content: '⭐';
+            font-size: 14px;
+            opacity: 0.85;
+        }
+
+        /* 스크롤바 커스텀 (종이 테마용 우드/클레이 컬러) */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1ebd9;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #c5bba8;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #a89d87;
+        }
+    </style>
+</head>
+<body class="paper-grid min-h-screen relative overflow-x-hidden">
+
+    <!-- 아날로그 수공예/스크랩 데코레이션 레이어 (배경 보완) -->
+    <div class="absolute inset-0 pointer-events-none z-0 overflow-hidden">
+        
+        <!-- 좌측 공책 링 구멍 라인 (데스크탑 뷰) -->
+        <div class="hidden lg:flex flex-col justify-between absolute left-6 top-12 bottom-12 h-[calc(100%-6rem)] z-10">
+            <div class="binder-hole"></div>
+            <div class="binder-hole"></div>
+            <div class="binder-hole"></div>
+            <div class="binder-hole"></div>
+            <div class="binder-hole"></div>
+            <div class="binder-hole"></div>
+            <div class="binder-hole"></div>
+            <div class="binder-hole"></div>
+            <div class="binder-hole"></div>
+            <div class="binder-hole"></div>
+            <div class="binder-hole"></div>
+            <div class="binder-hole"></div>
+        </div>
+
+        <!-- 귀여운 수채화 번짐/컬러 조각들 -->
+        <div class="absolute top-[8%] right-[8%] w-48 h-48 rounded-full bg-orange-100/40 blur-2xl"></div>
+        <div class="absolute bottom-[25%] left-[8%] w-64 h-64 rounded-full bg-teal-100/35 blur-3xl"></div>
+        <div class="absolute top-[50%] left-[50%] w-72 h-72 rounded-full bg-yellow-100/20 blur-3xl"></div>
+
+        <!-- 연필 낙서 및 스탬프 SVG 효과들 -->
+        <!-- 1. 별 낙서 -->
+        <svg class="absolute top-[18%] left-[10%] w-12 h-12 text-[#b25b52]/30" fill="currentColor" viewBox="0 0 24 24">
+            <path d="M12 .587l3.668 7.431 8.2 1.192-5.934 5.787 1.4 8.168L12 18.896l-7.334 3.857 1.4-8.168L.132 9.21l8.2-1.192L12 .587z"/>
+        </svg>
+        <!-- 2. 귀여운 돼지꼬리 화살표 (히어로 밑) -->
+        <svg class="absolute top-[75%] left-[25%] w-24 h-24 text-[#5d5448]/20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 100 100">
+            <path d="M10,80 Q40,40 50,70 T80,30" stroke-linecap="round"/>
+            <polyline points="70,30 80,30 80,40" stroke-linecap="round"/>
+        </svg>
+        <!-- 3. 하트 낙서 (소개글 근처) -->
+        <svg class="absolute top-[110%] right-[12%] w-16 h-16 text-[#b25b52]/20" fill="currentColor" viewBox="0 0 24 24">
+            <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+        </svg>
+        <!-- 4. 커피 얼룩 자국 (우하단 배경에 살짝 배치) -->
+        <svg class="absolute bottom-[10%] right-[5%] w-48 h-48 text-[#8c785c]/10" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 100 100">
+            <circle cx="50" cy="50" r="40" stroke-dasharray="10 5 15 10"/>
+            <circle cx="48" cy="52" r="38" opacity="0.5"/>
+            <path d="M30,30 Q15,45 25,60" opacity="0.7"/>
+        </svg>
+        <!-- 5. 꽃송이 낙서 (포트폴리오 타이틀 근처) -->
+        <svg class="absolute top-[215%] left-[5%] w-14 h-14 text-[#7d9b8a]/30" fill="currentColor" viewBox="0 0 24 24">
+            <path d="M12 2a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4zm-6 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4zm12 0a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4zm-6 6a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4z"/>
+        </svg>
+        
+        <!-- 6. 빈티지 연필 및 안경 스케치 데코레이션 (배경을 풍성하게) -->
+        <svg class="absolute top-[40%] right-[3%] w-24 h-24 text-[#5d5448]/15" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 100 100">
+            <!-- 안경 -->
+            <circle cx="30" cy="50" r="18" />
+            <circle cx="70" cy="50" r="18" />
+            <path d="M48,50 Q50,45 52,50" />
+            <path d="M12,45 C5,30 5,20 10,10" />
+            <path d="M88,45 C95,30 95,20 90,10" />
+        </svg>
+        <svg class="absolute bottom-[40%] left-[2%] w-28 h-28 text-[#5d5448]/12" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 100 100">
+            <!-- 자와 연필 크로스 -->
+            <rect x="10" y="45" width="80" height="10" transform="rotate(30 50 50)" />
+            <polygon points="10,40 15,35 90,35 85,45" transform="rotate(-20 50 50)" />
+        </svg>
+    </div>
+
+    <!-- 네비게이션 바 -->
+    <nav class="fixed top-0 left-0 w-full z-50 transition-all duration-300 bg-[#fbf9f3]/90 border-b border-[#ebdcc3] backdrop-blur-sm shadow-xs" id="navbar">
+        <div class="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
+            <a href="#" class="text-xl font-handwritten font-bold tracking-wide text-[#5d5448] hover:opacity-85 transition flex items-center gap-2">
+                📂 <span class="ink-highlight">크리에이티브 스크랩북</span>
+            </a>
+            
+            <!-- 데스크탑 메뉴 -->
+            <div class="hidden md:flex items-center space-x-8">
+                <a href="#about" class="text-sm font-semibold text-[#6d6355] hover:text-[#3e3830] transition">기록</a>
+                <a href="#projects" class="text-sm font-semibold text-[#6d6355] hover:text-[#3e3830] transition">컬렉션</a>
+                <a href="#interactive" class="text-sm font-semibold text-[#6d6355] hover:text-[#3e3830] transition">공작소 (데모)</a>
+                <a href="#contact" class="text-sm font-semibold text-[#6d6355] hover:text-[#3e3830] transition">방명록 남기기</a>
+            </div>
+
+            <!-- 모바일 메뉴 버튼 -->
+            <button class="md:hidden text-[#6d6355] hover:text-[#3e3830]" onclick="toggleMobileMenu()">
+                <i class="fa-solid fa-bars text-xl" id="menu-icon"></i>
+            </button>
+        </div>
+
+        <!-- 모바일 드롭다운 메뉴 -->
+        <div class="hidden md:hidden w-full border-t border-[#ebdcc3] bg-[#fbf9f3]" id="mobile-menu">
+            <div class="px-6 py-4 space-y-4 flex flex-col font-semibold">
+                <a href="#about" class="text-[#6d6355] hover:text-[#3e3830]" onclick="toggleMobileMenu()">기록</a>
+                <a href="#projects" class="text-[#6d6355] hover:text-[#3e3830]" onclick="toggleMobileMenu()">컬렉션</a>
+                <a href="#interactive" class="text-[#6d6355] hover:text-[#3e3830]" onclick="toggleMobileMenu()">공작소 (데모)</a>
+                <a href="#contact" class="text-[#6d6355] hover:text-[#3e3830]" onclick="toggleMobileMenu()">방명록 남기기</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- 히어로 섹션 -->
+    <header class="min-h-screen flex items-center justify-center pt-20 px-6 relative z-10" id="hero">
+        <!-- 우하단 우표 소인 데코레이션 -->
+        <div class="absolute right-12 bottom-20 w-24 h-24 opacity-35 hidden md:block select-none transform rotate-12">
+            <i class="fa-solid fa-stamp text-5xl text-[#5d5448]"></i>
+            <div class="text-[9px] font-mono mt-1 font-bold">SCRAP COLLECTION</div>
+        </div>
+        
+        <div class="max-w-4xl text-center space-y-8 z-10">
+            <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#f1ebd9] border border-[#d3c8b4] text-[#6d6355] text-xs font-semibold uppercase tracking-wider shadow-sm">
+                <span class="w-1.5 h-1.5 rounded-full bg-amber-500 animate-pulse"></span>
+                Idea Scrapbook & Code Craft
+            </div>
+            
+            <h1 class="text-4xl md:text-6xl font-extrabold tracking-tight leading-tight text-[#4a4238]">
+                생각을 손으로 만지듯 <br class="hidden sm:inline">
+                <span class="font-handwritten text-5xl md:text-7xl text-[#b25b52] ink-highlight">따뜻하고 직관적으로</span> 구현합니다.
+            </h1>
+            
+            <p class="text-base md:text-lg text-[#6d6355] max-w-2xl mx-auto leading-relaxed font-medium">
+                작은 아이디어 조각들을 조심스레 이어붙여 만드는 포트폴리오입니다.<br>
+                기술과 창의력을 융합해 실감 나고 살아있는 웹 공간을 직조합니다.
+            </p>
+
+            <div class="flex flex-col sm:flex-row justify-center gap-4 pt-4">
+                <a href="#projects" class="px-8 py-3.5 rounded-xl bg-[#5d5448] text-[#fbf9f3] font-semibold hover:bg-[#4a4238] shadow-md transition transform hover:-translate-y-0.5">
+                    🗂️ 보물상자 열기
+                </a>
+                <a href="#contact" class="px-8 py-3.5 rounded-xl bg-[#ffffff] border border-[#dcd2bf] text-[#6d6355] font-semibold hover:bg-[#f7f4eb] shadow-sm transition transform hover:-translate-y-0.5">
+                    ✍️ 방명록 남기기
+                </a>
+            </div>
+
+            <!-- 하단 스크롤 안내 화살표 -->
+            <div class="absolute bottom-10 left-1/2 transform -translate-x-1/2 animate-bounce">
+                <a href="#about" aria-label="Scroll Down">
+                    <i class="fa-solid fa-chevron-down text-[#a39886] text-xl hover:text-[#5d5448] transition"></i>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- 기록 & 타임라인 섹션 -->
+    <section id="about" class="py-24 max-w-7xl mx-auto px-6 relative z-10">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+            
+            <!-- 왼쪽: 아날로그 프로필 소개 노트 -->
+            <div class="lg:col-span-5 space-y-6 paper-card rounded-2xl p-8 relative">
+                <!-- 마스킹 테이프와 종이클립 혼합 데코 -->
+                <div class="masking-tape"></div>
+                <div class="paper-clip"></div>
+                <div class="space-y-2">
+                    <span class="text-[#b25b52] font-bold uppercase tracking-wider text-sm font-handwritten text-lg">My Notes</span>
+                    <h2 class="text-3xl font-extrabold text-[#4a4238]">창작의 흔적들을 담아</h2>
+                </div>
+                <p class="text-[#6d6355] leading-relaxed text-sm">
+                    복잡한 아이디어를 가독성 있는 인터페이스로 가다듬는 크리에이터입니다. 세련된 구조화 속에서도 아날로그 일기장을 넘길 때와 같은 따뜻하고 직관적인 사용자 경험을 선사하는 것을 최고의 재미로 생각합니다.
+                </p>
+                
+                <div class="space-y-4 pt-4 border-t border-[#f1ebd9]">
+                    <div class="flex items-center gap-4">
+                        <div class="w-10 h-10 rounded-full bg-[#f1ebd9] flex items-center justify-center text-[#6d6355]">
+                            <i class="fa-solid fa-pen-clip text-sm"></i>
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-[#4a4238] text-sm">웹 인터랙티브 개발</h4>
+                            <p class="text-xs text-[#8a7f71]">React, Vue, TailwindCSS, HTML Canvas</p>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-4">
+                        <div class="w-10 h-10 rounded-full bg-[#eae3cf] flex items-center justify-center text-[#6d6355]">
+                            <i class="fa-solid fa-shapes text-sm"></i>
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-[#4a4238] text-sm">공간 및 그래픽 빌드</h4>
+                            <p class="text-xs text-[#8a7f71]">Figma, UI/UX Wireframing, Vector Graphics</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 오른쪽: 스크랩북 타임라인 -->
+            <div class="lg:col-span-7 space-y-6">
+                <h3 class="text-2xl font-bold mb-4 font-handwritten text-[#5d5448] text-3xl">📌 창작 일지</h3>
+                <div class="space-y-8 border-l-2 border-dashed border-[#c5bba8] pl-6 ml-2 relative">
+                    
+                    <!-- 타임라인 아이템 1 -->
+                    <div class="relative group">
+                        <div class="absolute -left-[32px] top-1.5 w-4 h-4 rounded-full bg-[#fcfbf7] border-2 border-[#b25b52] group-hover:bg-[#b25b52] transition duration-300"></div>
+                        <div class="space-y-1">
+                            <span class="text-xs text-[#b25b52] font-semibold font-handwritten text-base">Present</span>
+                            <h4 class="font-bold text-[#4a4238] group-hover:text-[#b25b52] transition">웹 아키텍처 & 크리에이티브 개발 리드</h4>
+                            <p class="text-sm text-[#6d6355] leading-relaxed">
+                                다양한 지표 모니터링 시스템과 정돈된 모바일 레이아웃의 프로토타이핑을 이끌며, 실감 나는 인터랙션을 설계하고 제작합니다.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- 타임라인 아이템 2 -->
+                    <div class="relative group">
+                        <div class="absolute -left-[32px] top-1.5 w-4 h-4 rounded-full bg-[#fcfbf7] border-2 border-[#7d9b8a] group-hover:bg-[#7d9b8a] transition duration-300"></div>
+                        <div class="space-y-1">
+                            <span class="text-xs text-[#7d9b8a] font-semibold font-handwritten text-base">2024.01 - 2024.12</span>
+                            <h4 class="font-bold text-[#4a4238] group-hover:text-[#7d9b8a] transition">창의 인터랙티브 웹 다수 제작</h4>
+                            <p class="text-sm text-[#6d6355] leading-relaxed">
+                                사용자의 스크롤 속도 및 시야에 민감하게 반응하는 상용 마이크로 랜딩 페이지들의 디자인과 퍼블리싱 가이드를 전담 개발했습니다.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- 타임라인 아이템 3 -->
+                    <div class="relative group">
+                        <div class="absolute -left-[32px] top-1.5 w-4 h-4 rounded-full bg-[#fcfbf7] border-2 border-[#caa469] group-hover:bg-[#caa469] transition duration-300"></div>
+                        <div class="space-y-1">
+                            <span class="text-xs text-[#caa469] font-semibold font-handwritten text-base">2023.05</span>
+                            <h4 class="font-bold text-[#4a4238] group-hover:text-[#caa469] transition">ICT 아이디어 및 웹 구현 대회 대상 수상</h4>
+                            <p class="text-sm text-[#6d6355] leading-relaxed">
+                                기후 데이터 모니터링 레이아웃의 기획과 차트 연동을 깔끔하게 성공시켜, 아이디어 전달성 및 인터랙션 완성도 부문에서 최상위 평가를 획득했습니다.
+                            </p>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- 프로젝트 쇼케이스 섹션 -->
+    <section id="projects" class="py-24 bg-[#eae3cf]/20 border-y border-[#ebdcc3] relative z-10">
+        <div class="max-w-7xl mx-auto px-6 space-y-12">
+            
+            <div class="text-center space-y-3">
+                <span class="text-[#b25b52] font-bold uppercase tracking-wider font-handwritten text-xl">The Scrap Collection</span>
+                <h2 class="text-3xl md:text-4xl font-extrabold text-[#4a4238]">주요 수집물</h2>
+                <p class="text-[#6d6355] max-w-xl mx-auto text-sm">
+                    구현한 주요 결과물들을 스크랩북에 모았습니다. 아래의 클립 카테고리를 활용해 살펴보세요.
+                </p>
+            </div>
+
+            <!-- 필터 버튼 (책갈피 느낌) -->
+            <div class="flex justify-center flex-wrap gap-2 md:gap-4" id="project-filters">
+                <button class="px-5 py-2 rounded-lg text-xs md:text-sm font-semibold transition bg-[#5d5448] text-[#fbf9f3] shadow-sm" onclick="filterProjects('all', this)">
+                    📋 전체보기
+                </button>
+                <button class="px-5 py-2 rounded-lg text-xs md:text-sm font-semibold transition bg-[#ffffff] border border-[#dcd2bf] text-[#6d6355] hover:bg-[#f7f4eb]" onclick="filterProjects('web', this)">
+                    🌐 웹 서비스
+                </button>
+                <button class="px-5 py-2 rounded-lg text-xs md:text-sm font-semibold transition bg-[#ffffff] border border-[#dcd2bf] text-[#6d6355] hover:bg-[#f7f4eb]" onclick="filterProjects('design', this)">
+                    🎨 비주얼 디자인
+                </button>
+                <button class="px-5 py-2 rounded-lg text-xs md:text-sm font-semibold transition bg-[#ffffff] border border-[#dcd2bf] text-[#6d6355] hover:bg-[#f7f4eb]" onclick="filterProjects('game', this)">
+                    🧩 미니 퍼즐/게임
+                </button>
+            </div>
+
+            <!-- 프로젝트 그리드 (폴라로이드 스타일 비대칭 배치) -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8" id="projects-grid">
+                
+                <!-- 프로젝트 1 (웹) - 살짝 왼쪽으로 기울어짐 -->
+                <div class="project-card polaroid hover:z-10 transform md:-rotate-1 flex flex-col justify-between" data-category="web">
+                    <div class="relative">
+                        <div class="masking-tape-angle"></div>
+                        <div class="h-48 overflow-hidden bg-[#faf8f4] border border-[#ebdcc3] flex items-center justify-center relative">
+                            <!-- 빈티지 느낌의 그라데이션 일러스트 대체 패턴 -->
+                            <div class="absolute inset-0 bg-gradient-to-tr from-[#ece4d6] to-[#fcfbf9] flex items-center justify-center">
+                                <i class="fa-solid fa-chart-line text-[#a39886] text-6xl opacity-30"></i>
+                            </div>
+                            <span class="absolute top-3 left-3 text-[10px] font-bold px-2 py-0.5 rounded bg-[#ebdcc3] text-[#5d5448]">
+                                WEB APP
+                            </span>
+                        </div>
+                        <div class="pt-6 space-y-2">
+                            <h3 class="text-lg font-bold text-[#4a4238] font-handwritten text-2xl">실시간 관측 대시보드</h3>
+                            <p class="text-[#6d6355] text-xs leading-relaxed">
+                                환경 기후 정보를 실시간 수신하여 정갈하게 요약해주는 인터랙티브 기후 관측 모니터 브라우저 도구입니다.
+                            </p>
+                        </div>
+                    </div>
+                    <div class="pt-4 flex justify-between items-center border-t border-dashed border-[#e6dfd3] mt-4">
+                        <span class="text-[10px] text-[#a39886] font-mono">JS, Tailwind, Charts</span>
+                        <button onclick="openModal('dashboard')" class="text-[#b25b52] hover:text-[#8c423b] font-bold text-xs flex items-center gap-1 font-handwritten text-lg">
+                            들여다보기 →
+                        </button>
+                    </div>
+                </div>
+
+                <!-- 프로젝트 2 (디자인) - 정방향 -->
+                <div class="project-card polaroid hover:z-10 flex flex-col justify-between" data-category="design">
+                    <div class="relative">
+                        <div class="masking-tape"></div>
+                        <div class="h-48 overflow-hidden bg-[#faf8f4] border border-[#ebdcc3] flex items-center justify-center relative">
+                            <div class="absolute inset-0 bg-gradient-to-tr from-[#e5dfd4] to-[#fcfbf9] flex items-center justify-center">
+                                <i class="fa-solid fa-scroll text-[#a39886] text-6xl opacity-30"></i>
+                            </div>
+                            <span class="absolute top-3 left-3 text-[10px] font-bold px-2 py-0.5 rounded bg-[#ebdcc3] text-[#5d5448]">
+                                STORY SITE
+                            </span>
+                        </div>
+                        <div class="pt-6 space-y-2">
+                            <h3 class="text-lg font-bold text-[#4a4238] font-handwritten text-2xl">몰입형 인터랙티브 웹툰</h3>
+                            <p class="text-[#6d6355] text-xs leading-relaxed">
+                                마우스 휠에 다차원 모션 및 깊이감을 부여해, 동화책을 넘기는 재미를 느낄 수 있도록 만든 뷰어입니다.
+                            </p>
+                        </div>
+                    </div>
+                    <div class="pt-4 flex justify-between items-center border-t border-dashed border-[#e6dfd3] mt-4">
+                        <span class="text-[10px] text-[#a39886] font-mono">HTML5 Canvas, GSAP</span>
+                        <button onclick="openModal('story')" class="text-[#b25b52] hover:text-[#8c423b] font-bold text-xs flex items-center gap-1 font-handwritten text-lg">
+                            들여다보기 →
+                        </button>
+                    </div>
+                </div>
+
+                <!-- 프로젝트 3 (게임) - 살짝 오른쪽으로 기울어짐 -->
+                <div class="project-card polaroid hover:z-10 transform md:rotate-1 flex flex-col justify-between" data-category="game">
+                    <div class="relative">
+                        <div class="masking-tape-angle" style="right: auto; left: 15px; transform: rotate(-25deg); background: rgba(229,195,195,0.7);"></div>
+                        <div class="h-48 overflow-hidden bg-[#faf8f4] border border-[#ebdcc3] flex items-center justify-center relative">
+                            <div class="absolute inset-0 bg-gradient-to-tr from-[#eadcc2] to-[#fcfbf9] flex items-center justify-center">
+                                <i class="fa-solid fa-puzzle-piece text-[#a39886] text-6xl opacity-30"></i>
+                            </div>
+                            <span class="absolute top-3 right-3 text-[10px] font-bold px-2 py-0.5 rounded bg-[#ebdcc3] text-[#5d5448]">
+                                MINI GAME
+                            </span>
+                        </div>
+                        <div class="pt-6 space-y-2">
+                            <h3 class="text-lg font-bold text-[#4a4238] font-handwritten text-2xl">아날로그 3매치 브릭</h3>
+                            <p class="text-[#6d6355] text-xs leading-relaxed">
+                                정겨운 나뭇결 블록 장식을 매칭하여 고득점을 갱신하고 스코어를 장부에 보관하는 브라우저 캐주얼 게임입니다.
+                            </p>
+                        </div>
+                    </div>
+                    <div class="pt-4 flex justify-between items-center border-t border-dashed border-[#e6dfd3] mt-4">
+                        <span class="text-[10px] text-[#a39886] font-mono">Canvas, Web Audio API</span>
+                        <button onclick="openModal('game')" class="text-[#b25b52] hover:text-[#8c423b] font-bold text-xs flex items-center gap-1 font-handwritten text-lg">
+                            들여다보기 →
+                        </button>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- 인터랙티브 작업공방 (타자기 장치) -->
+    <section id="interactive" class="py-24 max-w-7xl mx-auto px-6 relative z-10">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+            
+            <!-- 왼쪽: 공방 소개 -->
+            <div class="lg:col-span-5 space-y-6">
+                <span class="text-[#b25b52] font-bold uppercase tracking-wider text-sm font-handwritten text-xl">Interactive Box</span>
+                <h2 class="text-3xl md:text-4xl font-extrabold text-[#4a4238]">아날로그 타자기 일지</h2>
+                <p class="text-[#6d6355] leading-relaxed text-sm">
+                    오른쪽의 타자기 기록 대장기를 활용해보세요! 기계에 등록된 단추(커맨드)들을 누르면, 마치 잉크 리본이 타다닥 찍히듯 관련 기록문이 타자기에 흘러나옵니다.
+                </p>
+                <div class="space-y-3">
+                    <p class="text-xs font-bold text-[#4a4238]">타자 롤러 작동 단추:</p>
+                    <div class="flex flex-wrap gap-2">
+                        <button onclick="runTerminalCmd('help')" class="px-3.5 py-2 rounded-lg bg-[#5d5448] hover:bg-[#4a4238] text-[#fbf9f3] font-mono text-xs transition shadow-sm">help (도움)</button>
+                        <button onclick="runTerminalCmd('about')" class="px-3.5 py-2 rounded-lg bg-[#ffffff] hover:bg-[#faf8f4] border border-[#d3c8b4] text-[#5d5448] font-mono text-xs transition shadow-sm">about (목표)</button>
+                        <button onclick="runTerminalCmd('skills')" class="px-3.5 py-2 rounded-lg bg-[#ffffff] hover:bg-[#faf8f4] border border-[#d3c8b4] text-[#5d5448] font-mono text-xs transition shadow-sm">skills (도구)</button>
+                        <button onclick="runTerminalCmd('hobbies')" class="px-3.5 py-2 rounded-lg bg-[#ffffff] hover:bg-[#faf8f4] border border-[#d3c8b4] text-[#5d5448] font-mono text-xs transition shadow-sm">hobbies (취미)</button>
+                        <button onclick="runTerminalCmd('clear')" class="px-3.5 py-2 rounded-lg bg-[#eadecc]/50 hover:bg-[#eadecc] text-[#7c6f5d] font-mono text-xs transition">지우기</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 오른쪽: 타자기 형상화 컴포넌트 -->
+            <div class="lg:col-span-7">
+                <div class="paper-card rounded-2xl overflow-hidden shadow-xl border border-[#ebdcc3]">
+                    <!-- 타자기 상단 롤러 부분 바 -->
+                    <div class="bg-[#ebdcc3] px-5 py-3 flex items-center justify-between">
+                        <div class="flex space-x-1.5">
+                            <span class="w-3.5 h-3.5 rounded-full bg-[#b25b52]"></span>
+                            <span class="w-3.5 h-3.5 rounded-full bg-[#caa469]"></span>
+                            <span class="w-3.5 h-3.5 rounded-full bg-[#7d9b8a]"></span>
+                        </div>
+                        <span class="text-xs font-bold font-mono text-[#5d5448] tracking-wider">TYPEWRITER SIMULATOR v1.0</span>
+                        <div class="w-10"></div>
+                    </div>
+                    
+                    <!-- 롤러에서 나온 갱지 영역 -->
+                    <div class="p-6 h-80 overflow-y-auto font-mono text-xs text-[#4a4238] space-y-3 bg-[#fdfdfb]" id="terminal-screen" style="box-shadow: inset 0 2px 10px rgba(0,0,0,0.03);">
+                        <div class="text-[#a39886] border-b border-dashed border-[#e6dfd3] pb-2">// 아날로그 타자 콘솔 수신 장치가 온라인 상태입니다.</div>
+                        <div class="text-[#a39886]">// 하단 입력창에 'help'를 타이핑하거나 왼쪽 단추들을 조작하세요.</div>
+                        <div>
+                            <span class="text-[#b25b52] font-bold">visitor@scrapbook:~$</span>
+                            <span class="text-slate-800 font-bold">welcome</span>
+                        </div>
+                        <div class="text-[#4a6355] font-bold font-handwritten text-lg leading-snug">탁, 타타탁! 스크랩 포트폴리오에 발자국을 남기셨습니다. 궁금하신 수집 내역을 타자해 보세요.</div>
+                    </div>
+
+                    <!-- 입력 영역 -->
+                    <div class="border-t border-[#ebdcc3] bg-[#fbf9f3] px-6 py-4 flex items-center">
+                        <span class="text-[#b25b52] font-mono text-xs font-bold mr-2">visitor@scrapbook:~$</span>
+                        <input type="text" id="terminal-input" class="bg-transparent text-[#4a4238] font-mono text-xs focus:outline-none flex-grow placeholder-[#a39886]" placeholder="여기에 명령어를 쓰세요..." onkeydown="handleTerminalKey(event)">
+                        <button onclick="submitTerminalCmd()" class="text-[#b25b52] hover:text-[#8c423b]" aria-label="Submit command">
+                            <i class="fa-solid fa-keyboard text-base"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- 방명록 남기기 및 실시간 방명록 보드 (콘택트 통합 섹션 - 너비 넓히고 풍성하게 구성) -->
+    <section id="contact" class="py-24 relative z-10 max-w-6xl mx-auto px-6">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
+            
+            <!-- 왼쪽: 방명록 작성 폼 (메모 패드) -->
+            <div class="lg:col-span-5 flex flex-col justify-between">
+                <div class="paper-card rounded-3xl p-6 md:p-8 space-y-6 relative overflow-hidden h-full flex flex-col justify-between" style="background: #ffffff;">
+                    <div class="masking-tape"></div>
+                    <!-- 실링 왁스 느낌의 가방 도장 배지 -->
+                    <div class="absolute top-6 right-6">
+                        <div class="wax-seal"></div>
+                    </div>
+                    
+                    <div class="space-y-2 pr-12 text-left">
+                        <h2 class="text-2xl font-extrabold text-[#4a4238] font-handwritten text-3xl">📝 방명록 남기기</h2>
+                        <p class="text-[#6d6355] text-xs leading-relaxed">
+                            기획 제안, 격려, 혹은 스크랩북 감상 후기를 따뜻한 한 줄 방명록으로 남겨보세요. 아래 적어 전송하면 우측 보드에 바로 박힙니다!
+                        </p>
+                    </div>
+
+                    <form id="contact-form" onsubmit="handleContactSubmit(event)" class="space-y-4 my-4">
+                        <div class="space-y-1.5">
+                            <label for="name" class="block text-xs font-semibold text-[#6d6355] uppercase tracking-wider">작성자 명칭</label>
+                            <input type="text" id="name" required class="w-full px-4 py-2.5 rounded-xl bg-[#fdfdfb] border border-[#dcd2bf] text-[#3e3830] focus:outline-none focus:border-[#b25b52] focus:ring-1 focus:ring-[#b25b52] transition text-sm" placeholder="이름 또는 닉네임">
+                        </div>
+                        
+                        <div class="space-y-1.5">
+                            <label for="message" class="block text-xs font-semibold text-[#6d6355] uppercase tracking-wider">방명록 한 줄</label>
+                            <textarea id="message" rows="4" required class="w-full px-4 py-2.5 rounded-xl bg-[#fdfdfb] border border-[#dcd2bf] text-[#3e3830] focus:outline-none focus:border-[#b25b52] focus:ring-1 focus:ring-[#b25b52] transition text-sm resize-none" placeholder="이곳에 기분 좋은 한 줄을 채워주세요..."></textarea>
+                        </div>
+
+                        <!-- 결과 알림창 -->
+                        <div id="form-feedback" class="hidden p-3 rounded-xl text-xs font-semibold"></div>
+
+                        <button type="submit" class="w-full py-3 rounded-xl bg-[#5d5448] text-[#fbf9f3] font-bold hover:bg-[#4a4238] shadow-md transition flex items-center justify-center gap-2 text-xs">
+                            <i class="fa-solid fa-thumbtack"></i> 방명록 보드에 핀으로 꽂기
+                        </button>
+                    </form>
+
+                    <div class="flex justify-center gap-6 pt-4 border-t border-dashed border-[#e6dfd3] text-[#a39886]">
+                        <a href="https://github.com" target="_blank" class="hover:text-[#5d5448] transition text-base" aria-label="GitHub Profile"><i class="fa-brands fa-github"></i></a>
+                        <a href="mailto:example@email.com" class="hover:text-[#5d5448] transition text-base" aria-label="Send Email"><i class="fa-solid fa-envelope"></i></a>
+                        <a href="https://linkedin.com" target="_blank" class="hover:text-[#5d5448] transition text-base" aria-label="LinkedIn Profile"><i class="fa-brands fa-linkedin"></i></a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 오른쪽: 실시간 포스트잇 코르크 보드 -->
+            <div class="lg:col-span-7">
+                <div class="cork-board rounded-3xl p-6 h-full min-h-[400px] flex flex-col justify-between relative">
+                    <!-- 보드 타이틀 라벨 테이프 -->
+                    <div class="absolute -top-3 left-10 px-4 py-1.5 bg-[#fbf9f3] border-2 border-[#84623f] rounded-md font-handwritten text-lg font-bold text-[#84623f] shadow-sm rotate-[-1deg] z-10">
+                        📌 방명록 한 줄 보드
+                    </div>
+
+                    <!-- 보드 제어 도구 (정리 & 선택 삭제 버튼) -->
+                    <div class="absolute -top-3 right-10 flex gap-2 z-10 font-handwritten">
+                        <button onclick="toggleEditMode()" id="edit-mode-btn" class="px-3 py-1 bg-[#ffffff] border-2 border-[#84623f] rounded-md text-xs font-bold text-[#84623f] hover:bg-[#faf8f4] shadow-xs transition">
+                            🧹 정리하기
+                        </button>
+                        <button onclick="deleteSelected()" id="delete-btn" class="hidden px-3 py-1 bg-[#b25b52] border-2 border-[#84623f] rounded-md text-xs font-bold text-[#fbf9f3] hover:bg-[#a0473e] shadow-xs transition">
+                            🗑️ 선택 삭제 (<span id="select-count">0</span>)
+                        </button>
+                    </div>
+
+                    <!-- 실시간 카드가 마운트되는 보드 그리드 -->
+                    <div id="guestbook-board" class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-4 overflow-y-auto max-h-[460px] pb-4">
+                        <!-- 동적으로 포스트잇 카드가 삽입됩니다 -->
+                    </div>
+
+                    <div class="text-[10px] font-mono text-[#5c442c] text-right mt-2 font-bold opacity-75">
+                        * 전송하면 새로운 점착 메모지가 위 보드에 즉시 고정됩니다.
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- 푸터 -->
+    <footer class="border-t border-[#ebdcc3] py-8 text-center text-xs text-[#a39886] bg-[#fbf9f3] relative z-10">
+        <p>© 2026 Creative Scrapbook. All rights reserved.</p>
+    </footer>
+
+    <!-- 폴라로이드 상세 확대 모달 팝업 -->
+    <div id="project-modal" class="fixed inset-0 z-[100] bg-slate-900/45 backdrop-blur-xs hidden flex items-center justify-center p-4">
+        <div class="paper-card rounded-2xl max-w-2xl w-full p-6 md:p-8 space-y-6 relative max-h-[90vh] overflow-y-auto" style="background: #ffffff;">
+            <button onclick="closeModal()" class="absolute top-4 right-4 text-[#a39886] hover:text-[#5d5448] transition text-lg" aria-label="Close modal">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+            
+            <div class="space-y-2">
+                <span id="modal-tag" class="text-xs font-bold px-2.5 py-0.5 rounded"></span>
+                <h3 id="modal-title" class="text-2xl md:text-3xl font-extrabold text-[#4a4238] font-handwritten text-4xl"></h3>
+            </div>
+
+            <!-- 모달 이미지 뷰어 대체 백그라운드 -->
+            <div class="h-64 rounded-xl flex items-center justify-center relative overflow-hidden border border-[#ebdcc3]" id="modal-visual-bg">
+                <i id="modal-icon" class="text-7xl opacity-20"></i>
+            </div>
+
+            <div class="space-y-4">
+                <h4 class="font-bold text-[#4a4238] font-handwritten text-xl">📝 수집 상세 내역</h4>
+                <p id="modal-desc" class="text-sm text-[#6d6355] leading-relaxed"></p>
+                
+                <h4 class="font-bold text-[#4a4238] font-handwritten text-xl">✨ 수집 가치 (특징)</h4>
+                <ul id="modal-features" class="list-disc list-inside text-sm text-[#6d6355] space-y-1.5 pl-2"></ul>
+            </div>
+
+            <div class="flex justify-end gap-3 pt-4 border-t border-[#f1ebd9]">
+                <button onclick="closeModal()" class="px-5 py-2.5 rounded-lg bg-[#ffffff] border border-[#dcd2bf] hover:bg-[#f7f4eb] text-[#6d6355] font-semibold text-sm transition">닫기</button>
+                <a id="modal-link" href="#" class="px-5 py-2.5 rounded-lg bg-[#5d5448] hover:bg-[#4a4238] text-[#fbf9f3] font-semibold text-sm transition flex items-center gap-1.5">데모 펼쳐보기 <i class="fa-solid fa-folder-open text-xs"></i></a>
+            </div>
+        </div>
+    </div>
+
+    <!-- 스크립트 -->
+    <script>
+        // 네비게이션 가벼운 축소 감지
+        window.addEventListener('scroll', () => {
+            const navbar = document.getElementById('navbar');
+            if (window.scrollY > 20) {
+                navbar.classList.add('py-2.5', 'shadow-sm');
+                navbar.classList.remove('py-4');
+            } else {
+                navbar.classList.add('py-4');
+                navbar.classList.remove('py-2.5', 'shadow-sm');
+            }
+        });
+
+        // 모바일 메뉴 활성화 토글
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobile-menu');
+            const icon = document.getElementById('menu-icon');
+            if (menu.classList.contains('hidden')) {
+                menu.classList.remove('hidden');
+                icon.classList.replace('fa-bars', 'fa-xmark');
+            } else {
+                menu.classList.add('hidden');
+                icon.classList.replace('fa-xmark', 'fa-bars');
+            }
+        }
+
+        // 프로젝트 책갈피 카테고리 교환
+        function filterProjects(category, btnElement) {
+            const buttons = document.querySelectorAll('#project-filters button');
+            buttons.forEach(btn => {
+                btn.className = "px-5 py-2 rounded-lg text-xs md:text-sm font-semibold transition bg-[#ffffff] border border-[#dcd2bf] text-[#6d6355] hover:bg-[#f7f4eb]";
+            });
+            btnElement.className = "px-5 py-2 rounded-lg text-xs md:text-sm font-semibold transition bg-[#5d5448] text-[#fbf9f3] shadow-sm";
+
+            const cards = document.querySelectorAll('.project-card');
+            cards.forEach(card => {
+                if (category === 'all' || card.getAttribute('data-category') === category) {
+                    card.style.display = 'flex';
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+        }
+
+        // 타자기 컴포넌트 논리식
+        const terminalOutput = document.getElementById('terminal-screen');
+        const terminalInput = document.getElementById('terminal-input');
+
+        const terminalReplies = {
+            'help': '사용 가능한 타자 명령어:<br>- <span class="text-[#b25b52] font-bold">about</span>: 창작 목적과 작업 지향점에 대한 이야기<br>- <span class="text-[#b25b52] font-bold">skills</span>: 능숙하게 다루는 아날로그 & 디지털 도구들<br>- <span class="text-[#b25b52] font-bold">hobbies</span>: 영감을 얻는 수집 행위 및 소소한 일상<br>- <span class="text-[#b25b52] font-bold">clear</span>: 타자기 롤러 종이 한 장 넘기기 (초기화)',
+            'about': '목표 일지:<br>단순 기술적 구현을 넘어 사용자가 미소 지을 수 있는 디테일을 발견하는 일에 기쁨을 느낍니다. 부드러운 전환 효과, 아날로그적인 무드 가공, 읽기 편안한 구조의 코드를 끊임없이 갈고닦아 나가는 크리에이터를 지향합니다.',
+            'skills': '주요 도구 리스트:<br>■ 프론트 브릭: HTML5 Canvas 모션 연동, Vanilla JS 설계, TailwindCSS 커스텀 가공, React 인터랙션<br>■ 시각 브랜딩: 피그마 와이어프레이밍, 유려한 타이포그래피 정돈 및 일러스트 자산 벡터화',
+            'hobbies': '영감 수집로:<br>- ☕ 조용한 모퉁이 낡은 목조 카페에서 책 읽기<br>- 🎞️ 인디 스토리텔링 패키지 게임이나 빈티지 지면 광고의 레이아웃 수집하기<br>- 🎹 로파이 레코드 음반들을 틀어놓고 머릿속 아이디어 노트를 종이에 스케치하기'
+        };
+
+        function handleTerminalKey(event) {
+            if (event.key === 'Enter') {
+                submitTerminalCmd();
+            }
+        }
+
+        function submitTerminalCmd() {
+            const cmd = terminalInput.value.trim().toLowerCase();
+            if (!cmd) return;
+            
+            runTerminalCmd(cmd);
+            terminalInput.value = '';
+        }
+
+        function runTerminalCmd(cmd) {
+            appendTerminalLine(`visitor@scrapbook:~$ ${cmd}`, 'text-[#a39886] font-bold');
+
+            if (cmd === 'clear') {
+                terminalOutput.innerHTML = '';
+                return;
+            }
+
+            // 타자 소리 느낌 딜레이 출력
+            setTimeout(() => {
+                if (terminalReplies[cmd]) {
+                    appendTerminalLine(terminalReplies[cmd], 'text-[#4a4238] font-handwritten text-lg leading-relaxed pt-2 border-l border-[#b25b52] pl-3');
+                } else {
+                    appendTerminalLine(`'${cmd}'은(는) 존재하지 않는 단추입니다. 'help'를 쳐서 이용 가능한 기록들을 확인하세요.`, 'text-[#b25b52] font-handwritten text-base');
+                }
+                terminalOutput.scrollTop = terminalOutput.scrollHeight;
+            }, 150);
+        }
+
+        function appendTerminalLine(text, textClass) {
+            const div = document.createElement('div');
+            if (textClass) div.className = textClass;
+            div.innerHTML = text;
+            terminalOutput.appendChild(div);
+            terminalOutput.scrollTop = terminalOutput.scrollHeight;
+        }
+
+        // --- 방명록 동적 렌더링 시스템 및 선택 삭제 로직 ---
+        const guestbookBoard = document.getElementById('guestbook-board');
+        
+        // 동적 가상 데이터베이스 구축
+        let guestbookData = [
+            { id: "msg-1", name: "은빛별", message: "포트폴리오가 진짜 따뜻하고 예쁜 다이어리 같아요! 🍒 자주 놀러올게요.", color: "bg-[#fef08a]", pin: "bg-[#ef4444]", angle: "-rotate-2" },
+            { id: "msg-2", name: "구름나그네", message: "타자기에 help 입력하니까 글자 나오는 거 진짜 감수성 대박입니다.. 대성하세요!", color: "bg-[#bae6fd]", pin: "bg-[#3b82f6]", angle: "rotate-3" },
+            { id: "msg-3", name: "길동이", message: "소중한 조각 기록들 하나하나 구경 잘 하고 갑니다. 멋진 개발이네요!", color: "bg-[#bbf7d0]", pin: "bg-[#22c55e]", angle: "rotate-1" },
+            { id: "msg-4", name: "기획자A", message: "방명록에 꽂히는 연출까지 빈티지 테마가 완벽하게 잡혀있어 아주 흥미롭게 보고 갑니다.", color: "bg-[#fbcfe8]", pin: "bg-[#ec4899]", angle: "-rotate-3" }
+        ];
+
+        const postitColors = ["bg-[#fef08a]", "bg-[#bae6fd]", "bg-[#bbf7d0]", "bg-[#fbcfe8]", "bg-[#fed7aa]"];
+        const pinColors = ["bg-[#ef4444]", "bg-[#3b82f6]", "bg-[#22c55e]", "bg-[#ec4899]", "bg-[#f59e0b]"];
+        const angles = ["rotate-1", "-rotate-1", "rotate-2", "-rotate-2", "rotate-3", "-rotate-3"];
+
+        let isEditMode = false;
+        let selectedIds = new Set();
+
+        // 방명록 렌더링 함수
+        function renderGuestbook() {
+            guestbookBoard.innerHTML = '';
+            
+            if (guestbookData.length === 0) {
+                guestbookBoard.innerHTML = `
+                    <div class="col-span-2 flex flex-col items-center justify-center p-8 text-center font-handwritten text-[#84623f] opacity-80 h-48">
+                        <i class="fa-solid fa-folder-open text-4xl mb-2"></i>
+                        <p class="text-xl font-bold">보드가 깨끗하게 비어있어요.</p>
+                        <p class="text-sm">왼쪽 폼에서 첫 방명록을 핀으로 꽂아보세요!</p>
+                    </div>
+                `;
+                return;
+            }
+
+            guestbookData.forEach(item => {
+                const card = document.createElement('div');
+                const isSelected = selectedIds.has(item.id);
+                
+                // 정리 중일 때 찰랑이는 흔들림 및 선택 아웃라인 효과 추가
+                const editModeClasses = isEditMode 
+                    ? `cursor-pointer border-2 ${isSelected ? 'border-[#b25b52] ring-4 ring-[#b25b52]/10 scale-102' : 'border-[#ebdcc3] hover:border-[#b25b52]/50 hover:scale-102'}` 
+                    : `${item.angle} border border-[#eadecc] hover:scale-105 hover:rotate-0`;
+
+                card.className = `p-4 rounded-sm shadow-md transition transform duration-200 relative ${item.color} ${editModeClasses}`;
+                card.style.fontFamily = "'Gaegu', cursive";
+                card.setAttribute('data-id', item.id);
+                
+                // 클릭 시 선택 제어 (정리 모드일 때만 적용)
+                if (isEditMode) {
+                    card.onclick = function() {
+                        toggleSelectCard(item.id);
+                    };
+                }
+
+                card.innerHTML = `
+                    <!-- 핀 모사 -->
+                    <div class="absolute -top-2 left-1/2 transform -translate-x-1/2 w-3 h-3 rounded-full ${item.pin} shadow-xs z-10"></div>
+                    <div class="absolute -top-1.5 left-1/2 transform -translate-x-1/2 w-0.5 h-2.5 bg-slate-400"></div>
+                    
+                    <!-- 정리(체크박스) 뱃지 -->
+                    ${isEditMode ? `
+                    <div class="absolute top-2 right-2 z-20 flex items-center justify-center w-5 h-5 rounded-full border-2 ${isSelected ? 'bg-[#b25b52] border-[#b25b52] text-white' : 'bg-white/80 border-[#6d6355] text-transparent'} transition-colors">
+                        <i class="fa-solid fa-check text-[10px]"></i>
+                    </div>
+                    ` : ''}
+
+                    <!-- 머리글 (날짜 및 이름) -->
+                    <div class="flex justify-between items-center border-b border-[#e1dbcd]/30 pb-1 mb-2 text-xs text-[#6d6355] select-none">
+                        <span class="font-bold font-sans">#방명록</span>
+                        <span class="font-bold text-sm text-[#3e3830]">from. ${item.name}</span>
+                    </div>
+                    <!-- 본문 -->
+                    <p class="text-base text-[#4a4238] leading-tight font-bold break-all select-none">${item.message}</p>
+                `;
+                
+                guestbookBoard.appendChild(card);
+            });
+        }
+
+        // 정리(편집) 모드 토글
+        function toggleEditMode() {
+            isEditMode = !isEditMode;
+            const editBtn = document.getElementById('edit-mode-btn');
+            const deleteBtn = document.getElementById('delete-btn');
+            
+            // 선택한 카드 셋 초기화
+            selectedIds.clear();
+            updateDeleteButton();
+
+            if (isEditMode) {
+                editBtn.className = "px-3 py-1 bg-[#5d5448] border-2 border-[#5d5448] rounded-md text-xs font-bold text-[#fbf9f3] hover:bg-[#4a4238] shadow-xs transition";
+                editBtn.innerText = "🙌 정리완료";
+                deleteBtn.classList.remove('hidden');
+            } else {
+                editBtn.className = "px-3 py-1 bg-[#ffffff] border-2 border-[#84623f] rounded-md text-xs font-bold text-[#84623f] hover:bg-[#faf8f4] shadow-xs transition";
+                editBtn.innerText = "🧹 정리하기";
+                deleteBtn.classList.add('hidden');
+            }
+
+            renderGuestbook();
+        }
+
+        // 특정 카드 선택 조절
+        function toggleSelectCard(id) {
+            if (selectedIds.has(id)) {
+                selectedIds.delete(id);
+            } else {
+                selectedIds.add(id);
+            }
+            updateDeleteButton();
+            renderGuestbook();
+        }
+
+        // 선택 삭제 버튼 상태 갱신
+        function updateDeleteButton() {
+            const countLabel = document.getElementById('select-count');
+            countLabel.innerText = selectedIds.size;
+        }
+
+        // 선택한 카드 삭제 실행
+        function deleteSelected() {
+            if (selectedIds.size === 0) return;
+
+            // 로컬 데이터에서 필터링
+            guestbookData = guestbookData.filter(item => !selectedIds.has(item.id));
+            
+            // 메모 선택 상태 및 정리 모드 리셋
+            selectedIds.clear();
+            updateDeleteButton();
+            isEditMode = false;
+
+            const editBtn = document.getElementById('edit-mode-btn');
+            const deleteBtn = document.getElementById('delete-btn');
+            editBtn.className = "px-3 py-1 bg-[#ffffff] border-2 border-[#84623f] rounded-md text-xs font-bold text-[#84623f] hover:bg-[#faf8f4] shadow-xs transition";
+            editBtn.innerText = "🧹 정리하기";
+            deleteBtn.classList.add('hidden');
+
+            renderGuestbook();
+        }
+
+        // 방명록 새 핀 전송 처리
+        function handleContactSubmit(event) {
+            event.preventDefault();
+            const nameInput = document.getElementById('name');
+            const messageInput = document.getElementById('message');
+            const feedback = document.getElementById('form-feedback');
+            
+            feedback.classList.remove('hidden', 'bg-red-50', 'text-red-800', 'bg-emerald-50', 'text-emerald-800');
+            feedback.className = "p-3 rounded-xl text-xs font-semibold bg-[#eae3cf]/60 text-[#5d5448] animate-pulse";
+            feedback.innerText = "연필을 꾹꾹 눌러 메모를 적은 후 핀으로 보드에 꽂는 중...";
+            feedback.classList.remove('hidden');
+
+            setTimeout(() => {
+                feedback.className = "p-3 rounded-xl text-xs font-semibold bg-[#7d9b8a]/20 text-[#425d4f] font-handwritten text-lg";
+                feedback.innerHTML = `<i class="fa-solid fa-sticky-note"></i> 방명록이 우측 보드에 꽂혔습니다!`;
+                
+                // 동적 데이터베이스 배열에 신규 데이터 삽입
+                const uniqueId = "msg-" + Date.now();
+                const randomColor = postitColors[Math.floor(Math.random() * postitColors.length)];
+                const randomPin = pinColors[Math.floor(Math.random() * pinColors.length)];
+                const randomAngle = angles[Math.floor(Math.random() * angles.length)];
+                
+                // 새 카드는 가장 앞에 고정하도록 배열 앞에 추가
+                guestbookData.unshift({
+                    id: uniqueId,
+                    name: nameInput.value,
+                    message: messageInput.value,
+                    color: randomColor,
+                    pin: randomPin,
+                    angle: randomAngle
+                });
+
+                // 정리모드 상태에서 등록 시 정리모드 해제
+                if (isEditMode) {
+                    toggleEditMode();
+                } else {
+                    renderGuestbook();
+                }
+                
+                // 입력창 초기화
+                nameInput.value = '';
+                messageInput.value = '';
+                
+                // 보드 스크롤 최상단 정렬
+                guestbookBoard.scrollTop = 0;
+            }, 1200);
+        }
+
+        // 모달 데이터 상세 정의
+        const projectData = {
+            dashboard: {
+                tag: "WEB SERVICE",
+                tagClass: "bg-[#7d9b8a]/20 text-[#425d4f]",
+                title: "실시간 기후 환경 모니터링",
+                icon: "fa-solid fa-chart-line text-[#7d9b8a]",
+                visualBg: "bg-gradient-to-tr from-[#e5f0e9] to-[#ffffff]",
+                desc: "사용자 친화적인 데이터 비주얼라이징 도구입니다. 환경 API를 실시간으로 받아 모바일과 웹에서 매끄럽게 흐르는 반응형 그리드로 정돈하고 로컬 캐싱 엔진을 탑재해 쾌적하게 조회할 수 있도록 설계했습니다.",
+                features: [
+                    "사용자 경험 위주의 무거운 통계 도표 정돈화",
+                    "데이터 지연 시에도 시각 무너지지 않는 스켈레톤 홀더 가공",
+                    "불필요한 웹 리소스 패킹을 줄이고 순수 브라우저 차트 경량 설계"
+                ],
+                link: "#"
+            },
+            story: {
+                tag: "INTERACTIVE DESIGN",
+                tagClass: "bg-[#b25b52]/10 text-[#b25b52]",
+                title: "스크롤 트리거 기반 몰입형 웹스토리",
+                icon: "fa-solid fa-scroll text-[#b25b52]",
+                visualBg: "bg-gradient-to-tr from-[#f9eae8] to-[#ffffff]",
+                desc: "웹의 한계를 넘어 실제 질감이 느껴지는 디지털 지면으로 스토리텔링을 이끄는 포트폴리오입니다. 마우스 휠과 모바일 터치 제스처에 세밀하게 반응하는 인터랙션을 지닙니다.",
+                features: [
+                    "GSAP 기반의 물리 스크롤 패럴랙스 탑재",
+                    "터치 스크롤 리스너 연동을 통한 자연스러운 모바일 플로우",
+                    "벡터 기반 레이어링 아트로 화면 크기가 달라져도 높은 무결성 유지"
+                ],
+                link: "#"
+            },
+            game: {
+                tag: "BRICK GAME",
+                tagClass: "bg-[#caa469]/20 text-[#856534]",
+                title: "아날로그 3매치 브릭 게임",
+                icon: "fa-solid fa-puzzle-piece text-[#caa469]",
+                visualBg: "bg-gradient-to-tr from-[#faf1e1] to-[#ffffff]",
+                desc: "자연 친화적 가구 장식을 매칭하고 점수를 쌓아 올리는 아기자기한 브라우저 전용 미니 게임입니다. 오디오 볼륨 커브를 제어하고 부드러운 드래그 모션을 더해 손쉬운 조작을 구현했습니다.",
+                features: [
+                    "HTML5 Canvas API 기반 게임 루프 설계",
+                    "고품질 인터랙티브 효과음 사운드 연동 및 로딩 리스크 제거",
+                    "모바일 기기를 고려한 스와이프 그리드 체계 최적화"
+                ],
+                link: "#"
+            }
+        };
+
+        // 모달 작동
+        function openModal(projectId) {
+            const data = projectData[projectId];
+            if (!data) return;
+
+            document.getElementById('modal-tag').innerText = data.tag;
+            document.getElementById('modal-tag').className = `text-xs font-bold px-2.5 py-0.5 rounded ${data.tagClass}`;
+            document.getElementById('modal-title').innerText = data.title;
+            
+            const visualBg = document.getElementById('modal-visual-bg');
+            visualBg.className = `h-64 rounded-xl flex items-center justify-center relative overflow-hidden border border-[#ebdcc3] ${data.visualBg}`;
+            
+            const icon = document.getElementById('modal-icon');
+            icon.className = `${data.icon} text-7xl opacity-40`;
+            
+            document.getElementById('modal-desc').innerText = data.desc;
+            
+            const featuresList = document.getElementById('modal-features');
+            featuresList.innerHTML = '';
+            data.features.forEach(feat => {
+                const li = document.createElement('li');
+                li.innerText = feat;
+                featuresList.appendChild(li);
+            });
+
+            document.getElementById('modal-link').href = data.link;
+
+            const modal = document.getElementById('project-modal');
+            modal.classList.remove('hidden');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeModal() {
+            const modal = document.getElementById('project-modal');
+            modal.classList.add('hidden');
+            document.body.style.overflow = '';
+        }
+
+        window.addEventListener('click', (e) => {
+            const modal = document.getElementById('project-modal');
+            if (e.target === modal) {
+                closeModal();
+            }
+        });
+
+        // 로드 시 방명록 초기 가동
+        window.onload = function() {
+            renderGuestbook();
+        };
+    </script>
+</body>
+</html>
